@@ -4,6 +4,8 @@
 
 With both skill directories installed, use `$megistus` or `$trismegistus` in Codex. The Claude plugin retains its existing namespace and exposes `/trismegistus:megistus` and `/trismegistus:trismegistus`. The installation identifier stays `trismegistus` for compatibility. Older packages containing only the original skill need an update.
 
+Use `Megistus calibrate` or `Trismegistus calibrate` to compare the intended outcome against the current implementation and get one line per affected node in dependency order. Add `to convergence` to challenge and reduce the plan. Execution requires a separate request.
+
 Megistus is a method for turning a requirement into tests and code such that every decomposition of work is checked both downward (from the promise to the duties of each part) and upward (from observed behavior back to the claim that the promise held).
 
 It exists because ordinary tests can pass while the program still violates the requirement. A classic case: two callers are waiting for the same answer. The program resumes one of them twice and never resumes the other. Every test that only counts deliveries still passes.

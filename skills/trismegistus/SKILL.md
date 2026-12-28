@@ -1,11 +1,23 @@
 ---
 name: trismegistus
-description: Use for Megistus or Trismegistus, Testgen, test-first lowering and bidirectional repair of software requirements, tests, pseudocode, implementation and joins.
+description: Use for Megistus or Trismegistus, calibrate a one-line-per-node patch plan, Testgen, test-first lowering and bidirectional repair of software requirements, tests, pseudocode, implementation and joins.
 ---
 
 # Trismegistus 0.7.1
 
 Read `references/trismegistus.md`. Begin from a software obligation. A prior implementation is optional.
+
+## Megistus calibrate
+
+On `Megistus calibrate` or `Trismegistus calibrate`, return an executable patch plan. Start from the intended recipient outcome. Inspect the current implementation and evidence forward through its consumers, then trace the required outcome backward to the first missing or defective handoff. Reconcile both paths before proposing work.
+
+Discharge satisfied obligations, merge duplicates, and distinguish confirmed gaps from missing evidence. Where evidence is missing, specify the smallest check that could settle it. Preserve permissions, consequential exclusions and verification at the real consumer.
+
+Group the remaining work by dependency-ordered epoch. Use **one line per affected feature or node** in the form **Subject — literal transformation → observable outcome**. Use the actual count. If no change is justified, say so and give the deciding evidence. For example:
+
+- Receipt reader — match the caller and revision before resuming → a stale receipt leaves the caller waiting.
+
+For `calibrate to convergence`, challenge each line against the existing implementation and the assembled outcome, then repeat the reduction until stable or report the unresolved evidence. Calibration alone authorizes no edits, execution of the plan or publication. Stop at the plan unless separately commissioned to execute it.
 
 For software patches, apply the Supergit approval contract before generating candidates. Freeze the parent, writable spans, original obligations, behavioral tests, allowed permutations and substitutions, ranking rule and budget. Keep protected regions read-only. A completed epoch requires the approved passing receipt and the exact tested object literal. Commit only approved paths once on the current branch and verify both directions. Keep failed or incomplete work open. Do not push without separate authorization.
 

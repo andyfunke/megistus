@@ -22,6 +22,17 @@ class Aliases(unittest.TestCase):
                     expected = expected.replace(b"name: trismegistus", b"name: megistus", 1)
                 self.assertEqual((new / f.relative_to(old)).read_bytes(), expected)
 
+    def test_calibrate(self):
+        for name in ("megistus", "trismegistus"):
+            entry = (root / "skills" / name / "SKILL.md").read_text("utf8")
+            self.assertIn("calibrate", entry.splitlines()[2])
+            spell = entry.split("## Megistus calibrate\n", 1)[1].split("For software patches", 1)[0]
+            for phrase in ("Megistus calibrate", "Trismegistus calibrate",
+                           "current implementation", "backward", "dependency-ordered",
+                           "one line per affected feature or node", "observable outcome",
+                           "no change is justified", "authorizes no edits"):
+                self.assertIn(phrase, spell)
+
     def test_identity(self):
         plugin = json.loads((root / ".claude-plugin/plugin.json").read_text())
         self.assertEqual(plugin["name"], "trismegistus")
